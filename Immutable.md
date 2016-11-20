@@ -95,7 +95,7 @@ var foo = new Foo({
 });
 ```
 
-However, the next example would return an exception object:
+However, the next example would return an [exception object](#exceptions):
 
 ```JavaScript
 var foo = new Foo({});
