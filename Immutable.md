@@ -105,33 +105,33 @@ var foo = new Foo({});
 If for some reason, you don't want the Immutable to be validated upon construction, you can defer or omit validation, by setting the `__skipValdation` property:
 
 ```JavaScript
-var Foo = new Immutable({
+var Person = new Immutable({
     name: 'string',
     __skipValdation: true
 });
 
 // Now this will not generate an error
-var foo = new Foo({});
+var person = new Person({});
 ```
 
 If you wish to validate the Immutable later, you can use the `validate` feature:
 
 ```JavaScript
-var Foo = new Immutable({
+var Person = new Immutable({
     name: 'string',
     __skipValdation: true
 });
 
-var foo = new Foo({});
+var person = new Person({});
 
 // You can validate asynchronously
-Foo.validate(foo, function (errors, result) {
+Person.validate(person, function (errors, result) {
     console.log('errors:', result.errors); // prints errors: ['...']
     console.log('result:', result.result); // prints result: false
 });
 
 // Or synchronously
-var result = Foo.validate(foo);
+var result = Person.validate(person);
 console.log('errors:', result.errors); // prints errors: ['...']
 console.log('result:', result.result); // prints result: false
 ```
@@ -151,13 +151,13 @@ When an error occurs, or validation fails, Immutable returns an exception object
 Here's an example that checks for the existence of an error:
 
 ```JavaScript
-var Foo = new Immutable({
+var Person = new Immutable({
     name: 'string'
 });
 
-var foo = new Foo({ name: 'Andy' });
+var person = new Person({ name: 'Andy' });
 
-if (foo.isException) {
+if (person.isException) {
     // do something with the exception
 }
 ```
@@ -172,12 +172,12 @@ Immutable.configure({
     });
 });
 
-var Foo = new Immutable({
+var Person = new Immutable({
     name: 'string'
 });
 
 // this would throw
-var foo = new Foo({});
+var person = new Person({});
 ```
 
 ## Mutation
