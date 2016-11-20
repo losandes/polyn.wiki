@@ -3,7 +3,42 @@ Blueprint is a validation tool. It can be use to:
 * Validate or require properties
 * Validate or require arguments
 
-The following example demonstrates all of the types that are supported in Blueprint.
+## Usage
+
+### Node
+Blueprint is part of the polyn package. To install it:
+
+```
+npm install --save polyn
+```
+
+Then you can require it like so:
+
+```JavaScript
+var Blueprint = require('polyn').Blueprint;
+```
+
+### Browser
+Immutable is part of the polyn package. To install it, download the `release` folder, or:
+
+```
+bower install --save polyn
+```
+
+Then add a script tag:
+
+```html
+<script src="polyn.min.js"></script>
+```
+
+Then it will be available on the window:
+
+```JavaScript
+var Blueprint = window.polyn.Blueprint;
+```
+
+## Types
+Blueprint supports several type validations, in addition to regular expressions, and custom validation. The following example demonstrates all of the types that are supported in Blueprint.
 
 ```JavaScript
 var fooBlueprint = new Blueprint({
@@ -60,7 +95,7 @@ Blueprint.validate(fooBlueprint, foo, function (errors, result) {
     if (errors) {
         throw new Error('foo does not implement fooBlueprint!');
     }
-    
+
     // do something with foo
 });
 ```
@@ -219,7 +254,7 @@ var ICustomFoo = new Blueprint({
 The validate function accepts two arguments. The first argument is the property on the implementation that matches the name of the property that is doing the validation. The second argument is the error array. If you push a message into the error array, it will be passed to the ``callback`` of the ``validate`` function, in the first parameter, and the result of ``validate`` will be ``false``. If your validation is truthy, take no action.
 
 ## Nullable Properties
-One great use for Blueprints is to validate a payload coming from a client, or to validate options being passed into a constructor. Sometimes, we don't require a property but would like to validate the property if a value is assigned. That's where the `required` argument comes in. 
+One great use for Blueprints is to validate a payload coming from a client, or to validate options being passed into a constructor. Sometimes, we don't require a property but would like to validate the property if a value is assigned. That's where the `required` argument comes in.
 
 Any property can be nullable by setting `required` to `false`. When this is so, the argument will be ignored when it is `null` or `undefined`. When the argument has a value, that value will be validated appropriately.
 
