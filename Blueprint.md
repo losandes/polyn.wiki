@@ -58,7 +58,7 @@ var foo = {
 
 Blueprint.validate(fooBlueprint, foo, function (errors, result) {
     if (errors) {
-        throw new Error('foo does not implement IFoo!');
+        throw new Error('foo does not implement fooBlueprint!');
     }
     
     // do something with foo
@@ -139,7 +139,7 @@ console.log('errors:', result2.errors); // prints errors: ['...']
 console.log('result:', result2.result); // prints result: false
 ```
 
-### Blueprint Mergin and Inheritance
+### Blueprint Merging and Inheritance
 Blueprints can inherit other Blueprints
 
 ```JavaScript
