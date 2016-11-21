@@ -48,9 +48,15 @@ var fooBlueprint = new Blueprint({
     currency: 'money',
     bool: 'bool',
     date: 'datetime',
-    regex: 'regexp',
     obj: 'object',
-    func: {
+    regex: 'regexp',
+    expression1: /^[a-zA-Z]+$/,
+    expression2: {
+        type: 'expression',
+        expression: /^[a-zA-Z]+$/
+    },
+    func1: 'function',
+    func2: {
         type: 'function',
         args: ['arg1', 'arg2']
     },
@@ -82,11 +88,14 @@ var foo = {
     currency: '42.42',
     bool: true,
     date: new Date(),
-    regex: /[A-B]/,
     obj: {
         foo: 'bar'
     },
-    func: function (arg1, arg2) {},
+    regex: /[A-B]/,
+    expression1: 'ABCabc',
+    expression2: 'ABCabc',
+    func1: function () {},
+    func2: function (arg1, arg2) {},
     dec: 42.42,
     custom: 42
 };
