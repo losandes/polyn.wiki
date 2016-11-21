@@ -136,6 +136,29 @@ console.log('errors:', result.errors); // prints errors: ['...']
 console.log('result:', result.result); // prints result: false
 ```
 
+#### Single Property Validation
+You can also check validation on single properties, using `validateProperty`, for when it doesn't make sense to validate an entire object.
+
+```JavaScript
+var Person = new Immutable({
+    name: 'string',
+    __skipValdation: true
+});
+
+var person = new Person({});
+
+// You can validate asynchronously
+Person.validateProperty(person, 'name', function (errors, result) {
+    console.log('errors:', result.errors); // prints errors: ['...']
+    console.log('result:', result.result); // prints result: false
+});
+
+// Or synchronously
+var result = Person.validateProperty(person, 'name');
+console.log('errors:', result.errors); // prints errors: ['...']
+console.log('result:', result.result); // prints result: false
+```
+
 ## Exceptions
 When an error occurs, or validation fails, Immutable returns an exception object. It's easy to check for the occurrence for an error, by using the exceptions properties:
 
