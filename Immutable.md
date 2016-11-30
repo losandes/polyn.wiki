@@ -269,18 +269,52 @@ var Person = new Immutable({
 ```
 
 ## Nested Immutables
-Like Blueprints, Immutables can be nested:
+Like Blueprints, Immutables can be nested. Child objects are converted to Immutables automatically, although you can define them yourself, if you wish.
+
+```JavaScript
+var Person = new Immutable({
+    name: 'string',
+    address: {
+        street1: 'string',
+        street2: { type: 'string', required: false },
+        city: 'string',
+        stateOrProvince: 'string',
+        postalCode: 'string',
+        country: 'string'
+    }
+});
+```
 
 ```JavaScript
 var Person = new Immutable({
     name: 'string',
     address: new Immutable({
         street1: 'string',
-        street2: 'string',
+        street2: { type: 'string', required: false },
         city: 'string',
         stateOrProvince: 'string',
         postalCode: 'string',
         country: 'string'
     })
 });
+```
+
+Nested Immutables can be accessed by the PascalCased version of their property name:
+
+```JavaScript
+var Person = new Immutable({
+    name: 'string',
+    address: {
+        street1: 'string'
+    }
+});
+
+var person = new Person({
+    name: 'Trillian',
+    address: {
+        street1: 'Earth'
+    }
+});
+
+Person.Address.log(person.address);
 ```
