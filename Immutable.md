@@ -203,6 +203,40 @@ var Person = new Immutable({
 var person = new Person({});
 ```
 
+## Behaviors
+If our models have behaviors (functions), we might not want to expose the Immutable itself, in favor of wrapping it. Here's an example:
+
+```JavaScript
+var Person = (function () {
+    var Ctor, Person;
+
+    Ctor = new Immutable({
+        firstName: 'string',
+        lastName: 'string',
+        sayHello: 'function'
+    });
+
+    Person = function (person) {
+        person = person || {};
+        person.sayHello = function () {
+            var greeting = 'Hello, {{first}} {{last}}';
+            console.log(greeting.replace(/{{first}}/, this.firstName).replace(/{{last}}/, this.lastName));
+        };
+
+        return new Ctor(person);
+    };
+
+    return Person;    
+}());
+
+var person = new Person({
+    firstName: 'Zaphod',
+    lastName: 'Beeblebrox'
+});
+
+person.sayHello();
+```
+
 ## Mutation
 Just because we have an Immutable object doesn't mean we can't change the values of properties. We just can't change them on a given reference. When we need to modify an Immutable object, we can `merge` it with another object, to create a new Immutable:
 
@@ -317,4 +351,98 @@ var person = new Person({
 });
 
 Person.Address.log(person.address);
+```
+
+## Schemas
+With Immutables, and Blueprints, the schema is the object that we pass to the `Immutable` or `Blueprint` constructor. It's the object that tells us that a given property is a string, and another is a number.
+
+Immutables expose their schema through the `getSchema` function. The schema that is returned is a copy, not a reference, so it is safe to manipulate it.
+
+They also expose their Blueprint through the `blueprint` property. Note that the blueprint, and it's properties are themselves immutable.
+
+```JavaScript
+var Person = new Immutable({
+    firstName: 'string',
+    lastName: 'string'
+});
+
+console.log(Person.getSchema());
+// prints { firstName: 'string', lastName: 'string' }
+console.log(Person.blueprint.props);
+// prints { firstName: [Getter/Setter] ('string'), lastName: [Getter/Setter] ('string') }
+```
+
+### Using Schema's for Inheritance
+The schema's can be used to achieve sub-type polymorphism. In the following example, we create a `Person` constructor. Then, by extending the `Person` schema, we create an `Author` constructor, which essentially inherits the schema of `Person`.
+
+```JavaScript
+var Person = new Immutable({
+    firstName: 'string',
+    lastName: 'string'
+});
+
+var authorSchema = Person.getSchema();
+authorSchema.books = 'array';
+
+var Author = new Immutable(authorSchema);
+```
+
+If our constructor should export behaviors (functions), we might want to approach this a different way. There are many ways to approach this. This example wraps the Immutable constructors, so they can 
+
+```JavaScript
+var people = (function () {
+    var PersonCtor, authorSchema, AuthorCtor, BasePerson, Person, Author;
+
+    PersonCtor = new Immutable({
+        firstName: 'string',
+        lastName: 'string',
+        type: 'string',
+        sayHello: 'function'
+    });
+
+    authorSchema = PersonCtor.getSchema();
+    authorSchema.books = 'array';
+
+    var AuthorCtor = new Immutable(authorSchema);
+
+    BasePerson = function (person, type, Ctor) {
+        person = person || {};
+        person.type = type;
+        person.sayHello = function () {
+            var greeting = 'Hello, {{first}} {{last}}';
+            console.log(greeting.replace(/{{first}}/, this.firstName).replace(/{{last}}/, this.lastName));
+        };
+
+        return new Ctor(person);
+    };
+
+    Person = function (person) {
+        return BasePerson(person, 'PERSON', PersonCtor);
+    }
+
+    Author = function (author) {
+        return BasePerson(author, 'AUTHOR', AuthorCtor);
+    }
+
+    return {
+        Person: Person,
+        Author: Author
+    };    
+}());
+
+var person, author;
+
+person = new people.Person({
+    firstName: 'Zaphod',
+    lastName: 'Beeblebrox'
+});
+
+author = new people.Author({
+    firstName: 'Zaphod',
+    lastName: 'Beeblebrox',
+    books: ['The Hitchhiker\'s Guide to the Galaxy']
+});
+
+person.sayHello();
+author.sayHello();
 ```
