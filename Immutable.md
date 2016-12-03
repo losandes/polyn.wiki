@@ -268,7 +268,7 @@ Person.merge(zaphod1, { hasTwoHeads: true }, function (err, zaphod2) {
 
 This way, any code that references `zaphod1` will experience no side-effects when we change values. We end up with two separate objects.
 
-## Object
+## Getting Plain Old Objects
 Sometimes we need a plain old Object. Perhaps we need to update several properties of an Immutable. To do this, we can use the `toObject` feature:
 
 ```JavaScript
