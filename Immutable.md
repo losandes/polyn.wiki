@@ -237,7 +237,7 @@ var person = new Person({
 person.sayHello();
 ```
 
-## Mutation
+## Dealing with Mutation
 Just because we have an Immutable object doesn't mean we can't change the values of properties. We just can't change them on a given reference. When we need to modify an Immutable object, we can `merge` it with another object, to create a new Immutable:
 
 ```JavaScript
