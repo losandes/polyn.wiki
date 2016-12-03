@@ -203,7 +203,7 @@ var Person = new Immutable({
 var person = new Person({});
 ```
 
-## Behaviors
+## Functions and Behaviors
 If our models have behaviors (functions), we might not want to expose the Immutable itself, in favor of wrapping it. Here's an example:
 
 ```JavaScript
