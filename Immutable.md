@@ -247,14 +247,26 @@ var Person = new Immutable({
 });
 
 // creates an instance of Person, with the
-// firstName of Andy, and lastName of Bobby
-var andy = new Person({ firstName: 'Andy', lastName: 'Bobby' });
-// creates another instance of Person,
-// with the firstName of Ricky, and the lastName of Bobby
-var bobby = Person.merge(andy, { firstName: 'Ricky' });
+// firstName Zaphod, lastName Beeblebrox, and hasTwoHeads equal to false
+var zaphod1 = new Person({ 
+    firstName: 'Zaphod',
+    lastName: 'Beeblebrox',
+    hasTwoHeads: false 
+});
+
+// creates another instance of Person, with the
+// firstName Zaphod, lastName Beeblebrox, and hasTwoHeads equal to true
+var zaphod2 = Person.merge(zaphod1, { hasTwoHeads: true });
+
+// Or asynchronously
+Person.merge(zaphod1, { hasTwoHeads: true }, function (err, zaphod2) {
+    if (!err) {
+        console.log(zaphod2);
+    }
+});
 ```
 
-This way, any code that references `andy` will experience no side-effects when we change the first name to `Ricky`. We end up with two separate objects.
+This way, any code that references `zaphod1` will experience no side-effects when we change values. We end up with two separate objects.
 
 ## Object
 Sometimes we need a plain old Object. Perhaps we need to update several properties of an Immutable. To do this, we can use the `toObject` feature:
@@ -266,17 +278,26 @@ var Person = new Immutable({
 });
 
 // creates an instance of Person, with the
-// firstName of Andy, and lastName of Bobby
-var andy = new Person({ firstName: 'Andy', lastName: 'Bobby' });
+// firstName Zaphod, lastName Beeblebrox, and hasTwoHeads equal to false
+var zaphod1 = new Person({ 
+    firstName: 'Zaphod',
+    lastName: 'Beeblebrox',
+    hasTwoHeads: false 
+});
 
 // creates a plain old JavaScript Object with the
 // Immutable's properties and values
-var updated = Person.toObject(andy);
-updated.firstName = 'Ricky';
+var updated = Person.toObject(zaphod1);
+updated.hasTwoHeads = true;
+var zaphod2 = new Person(updated);
 
-// creates another instance of Person,
-// with the firstName of Ricky, and the lastName of Bobby
-var bobby = new Person(updated);
+// OR asynchronously
+Person.toObject(zaphod1, function (err, updated) {
+    if (!err) {
+        updated.hasTwoHeads = true;
+        var zaphod2 = new Person(updated);        
+    }
+});
 ```
 
 ## Debugging, and Logging to the Console
@@ -366,10 +387,16 @@ var Person = new Immutable({
     lastName: 'string'
 });
 
-console.log(Person.getSchema());
 // prints { firstName: 'string', lastName: 'string' }
-console.log(Person.blueprint.props);
+console.log(Person.getSchema());
+
+// Or asynchronously
+Person.getSchema(function (err, schema) {
+    console.log(schema);
+});
+
 // prints { firstName: [Getter/Setter] ('string'), lastName: [Getter/Setter] ('string') }
+console.log(Person.blueprint.props);
 ```
 
 ### Using Schema's for Inheritance
