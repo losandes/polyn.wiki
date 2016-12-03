@@ -185,7 +185,7 @@ if (person.isException) {
 }
 ```
 
-### onError
+### Handling Exceptions
 Immutable has a hook for exceptions. By default, exceptions are written to the console. You can override this behavior with whatever you want, using `configure`.
 
 ```JavaScript
