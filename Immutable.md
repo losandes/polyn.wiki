@@ -243,7 +243,8 @@ Just because we have an Immutable object doesn't mean we can't change the values
 ```JavaScript
 var Person = new Immutable({
     firstName: 'string',
-    lastName: 'string'
+    lastName: 'string',
+    hasTwoHeads: 'boolean'
 });
 
 // creates an instance of Person, with the
@@ -274,7 +275,8 @@ Sometimes we need a plain old Object. Perhaps we need to update several properti
 ```JavaScript
 var Person = new Immutable({
     firstName: 'string',
-    lastName: 'string'
+    lastName: 'string',
+    hasTwoHeads: 'boolean'
 });
 
 // creates an instance of Person, with the
