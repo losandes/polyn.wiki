@@ -5,6 +5,8 @@ Immutable allows us to generate constructors that validate schema's, using Bluep
 
 When out objects are subject to change, side effects can cause problems. Making our objects immutable, and achieving the Open/Closed Principle in JavaScript can be verbose. polyn's Immutable makes this trivial.
 
+> NOTE: At present, the contents of arrays are not Immutable. Consider using [Immutable.js](https://github.com/facebook/immutable-js) for arrays, and maps.
+
 ## Usage
 
 ### Node
