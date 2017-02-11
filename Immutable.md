@@ -477,3 +477,6 @@ author = new people.Author({
 person.sayHello();
 author.sayHello();
 ```
+
+## Performance
+This package has not yet undergone performance analysis. It's usually fine for small data structures. If your app needs large arrays or maps of immutable data, consider using [Immutable.js](https://github.com/facebook/immutable-js) for that.
