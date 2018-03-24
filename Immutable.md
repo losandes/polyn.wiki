@@ -192,7 +192,7 @@ Immutable has a hook for exceptions. By default, exceptions are written to the c
 
 ```JavaScript
 Immutable.configure({
-    inError(function (err) {
+    onError(function (err) {
         throw err.error;
     });
 });
